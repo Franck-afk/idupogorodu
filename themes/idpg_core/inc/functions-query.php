@@ -9,6 +9,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly
 }
 
+/**
+ * Возвращает диапазон дат ближайших выходных (пятница — воскресенье).
+ *
  * @return array{0:string,1:string} [начало Y-m-d, конец Y-m-d].
  */
 function idpg_core_get_weekend_range() {

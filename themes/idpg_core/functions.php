@@ -23,6 +23,21 @@ if ( ! defined( 'IDPG_VERSION' ) ) {
 // Load helper functions
 require_once get_template_directory() . '/inc/functions-helpers.php';
 
+// Load theme helper functions (метабокс «Скрыть заголовок»)
+require_once get_template_directory() . '/inc/theme-helpers.php';
+
+// Load template tags (хелперы шаблонов событий и площадок)
+require_once get_template_directory() . '/inc/template-tags.php';
+
+// Load breadcrumbs
+require_once get_template_directory() . '/inc/breadcrumbs.php';
+
+// Load navigation walker
+require_once get_template_directory() . '/inc/class-idpg-nav-walker.php';
+
+// Load organizer cabinet menu
+require_once get_template_directory() . '/inc/organizer-menu.php';
+
 // Load menu functions
 require_once get_template_directory() . '/inc/functions-menus.php';
 
@@ -40,4 +55,10 @@ require_once get_template_directory() . '/inc/functions-query.php';
 
 // Load customizer functions
 require_once get_template_directory() . '/inc/functions-customizer.php';
+
+// Load widget areas manager
+require_once get_template_directory() . '/inc/widget-areas.php';
+
+// Load widgets
+require_once get_template_directory() . '/inc/widgets.php';
 
