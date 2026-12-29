@@ -9,6 +9,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly
 }
 
+/**
+ * Готовит юридический документ: HTML страницы и оглавление по его заголовкам h2.
  *
  * @param string $fallback_html Дефолтный текст, если контент страницы пуст.
  * @return array { toc: array[], html: string }

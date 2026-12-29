@@ -41,6 +41,25 @@ docker compose up -d
 Остановить: `docker compose down`. Полный сброс (удалить БД и сайт):
 `docker compose down -v`.
 
+## Предпросмотр без Docker (PHP + SQLite)
+
+Если Docker недоступен (например, в облачной песочнице), сайт можно поднять на
+PHP 8.2 и встроенном сервере, без MySQL:
+
+```bash
+bash bin/dev-preview/setup.sh
+PHP_CLI_SERVER_WORKERS=4 php -S 0.0.0.0:8080 \
+  -t /vercel/share/wp-runtime /vercel/share/wp-runtime/router.php
+```
+
+`bin/dev-preview/setup.sh` идемпотентен: ставит PHP 8.2 (dnf) при отсутствии,
+скачивает ядро WordPress 7.1.1 и плагин `sqlite-database-integration` в
+`/vercel/share/wp-runtime`, подключает тему и плагины репозитория символическими
+ссылками, устанавливает WordPress, активирует тему/плагины и заливает демо-контент
+(`bin/dev-preview/seed-demo.php`). Админка — `http://localhost:8080/wp-admin`,
+логин/пароль `admin` / `admin`. Переменные `IDPG_WP_RUNTIME`, `IDPG_WP_VERSION` и
+`PORT` переопределяют каталог, версию ядра и порт.
+
 ## Как устроено монтирование
 
 ```

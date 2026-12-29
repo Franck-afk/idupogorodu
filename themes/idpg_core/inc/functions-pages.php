@@ -9,6 +9,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly
 }
 
+/**
+ * Создаёт (или находит) страницу «Кабинет организатора» с шаблоном page-organizer.php.
+ *
  * @return int ID страницы; 0, если создать не удалось.
  */
 function idpg_core_create_organizer_page() {
